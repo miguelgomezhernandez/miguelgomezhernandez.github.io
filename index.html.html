@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miguel — Anthropologist of Technology Futures</title>
+<meta name="description" content="Futures anthropology, STS, and AgeTech. Postdoctoral researcher at the Cluster of Excellence Machine Learning for Science, University of Tübingen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1A211F;
+    --ink-soft:#47524E;
+    --paper:#F5F7F4;
+    --panel:#E7EEE9;
+    --pine:#1E5B50;
+    --pine-deep:#123B33;
+    --amber:#C98F1B;
+    --line:#C7D1CB;
+    --max:1080px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation:none!important;transition:none!important;}
+  }
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans',system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+  a{color:var(--pine);text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .15s ease,color .15s ease;}
+  a:hover{color:var(--pine-deep);border-bottom-color:var(--pine);}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--pine);outline-offset:3px;border-radius:2px;}
+  .mono{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);}
+
+  /* ---------- header ---------- */
+  header{
+    border-bottom:1px solid var(--line);
+    background:var(--paper);
+  }
+  .nav{
+    display:flex;align-items:baseline;justify-content:space-between;
+    padding:22px 0;gap:16px;flex-wrap:wrap;
+  }
+  .nav .name{font-family:'Young Serif',serif;font-size:19px;color:var(--ink);border:none;}
+  .nav ul{display:flex;gap:26px;list-style:none;}
+  .nav ul a{border:none;font-size:14px;color:var(--ink-soft);}
+  .nav ul a:hover{color:var(--pine);}
+
+  /* ---------- hero ---------- */
+  .hero{padding:88px 0 80px;border-bottom:1px solid var(--line);}
+  .eyebrow{color:var(--pine);margin-bottom:22px;}
+  h1{
+    font-family:'Young Serif',serif;
+    font-weight:400;
+    font-size:clamp(34px,5.2vw,58px);
+    line-height:1.14;
+    max-width:19ch;
+    letter-spacing:-0.01em;
+  }
+  h1 em{font-style:normal;color:var(--pine);}
+  .hero p.lede{
+    margin-top:28px;max-width:62ch;font-size:19px;color:var(--ink-soft);
+  }
+  .hero .lede strong{color:var(--ink);font-weight:600;}
+
+  /* signature: the futures line */
+  .futures{
+    margin:64px 0 0;
+    padding-bottom:72px;
+    border-bottom:1px solid var(--line);
+  }
+  .futures svg{width:100%;height:auto;display:block;}
+  .futures .legend{
+    display:flex;gap:28px;flex-wrap:wrap;margin-top:14px;
+  }
+  .legend span{display:flex;align-items:center;gap:8px;}
+  .legend i{width:34px;height:0;border-top:2px solid var(--pine);display:inline-block;}
+  .legend i.dash{border-top-style:dashed;}
+  .legend i.dot{border-top-style:dotted;border-top-width:3px;}
+
+  /* ---------- sections ---------- */
+  section{padding:84px 0;border-bottom:1px solid var(--line);}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:44px;}
+  .sec-head::after{content:"";flex:1;border-top:1px solid var(--line);transform:translateY(-4px);}
+  h2{
+    font-family:'Young Serif',serif;font-weight:400;
+    font-size:clamp(24px,3vw,32px);letter-spacing:-0.01em;
+  }
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:56px;}
+  .about-grid p + p{margin-top:18px;}
+  .facts{border-left:2px solid var(--pine);padding-left:22px;align-self:start;}
+  .facts dt{margin-top:18px;}
+  .facts dt:first-child{margin-top:0;}
+  .facts dd{margin-top:4px;font-size:15.5px;line-height:1.5;}
+
+  /* research cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:28px 26px 30px;display:flex;flex-direction:column;gap:14px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(26,33,31,.08);}
+  .card h3{font-family:'Young Serif',serif;font-weight:400;font-size:20px;line-height:1.3;}
+  .card p{font-size:15.5px;color:var(--ink-soft);}
+  .card .tag{color:var(--pine);}
+
+  /* fieldwork strip */
+  .field{background:var(--panel);border-bottom:1px solid var(--line);}
+  .field-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:56px 0;}
+  .stat .num{
+    font-family:'Young Serif',serif;font-size:clamp(34px,4vw,46px);
+    color:var(--pine-deep);line-height:1;
+  }
+  .stat .lbl{margin-top:10px;max-width:20ch;}
+  .field-note{padding-bottom:52px;font-size:15px;color:var(--ink-soft);max-width:70ch;}
+
+  /* writing */
+  .pub{
+    display:grid;grid-template-columns:150px 1fr;gap:28px;
+    padding:26px 0;border-top:1px solid var(--line);
+  }
+  .pub:last-of-type{border-bottom:1px solid var(--line);}
+  .pub .venue{padding-top:3px;}
+  .pub h3{font-family:'Young Serif',serif;font-weight:400;font-size:19px;line-height:1.35;}
+  .pub p{margin-top:8px;font-size:15.5px;color:var(--ink-soft);max-width:65ch;}
+  .pub .venue b{display:block;color:var(--ink);font-weight:500;text-transform:none;letter-spacing:0;font-family:'IBM Plex Sans',sans-serif;font-size:14px;margin-top:4px;}
+
+  /* contact */
+  .contact p{max-width:58ch;}
+  .contact .links{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;border:1px solid var(--pine);border-radius:999px;
+    padding:10px 22px;font-size:15px;color:var(--pine);
+    transition:background .15s ease,color .15s ease;
+  }
+  .btn:hover{background:var(--pine);color:#fff;border-bottom-color:var(--pine);}
+  .btn.solid{background:var(--pine);color:#fff;}
+  .btn.solid:hover{background:var(--pine-deep);border-color:var(--pine-deep);}
+
+  footer{padding:40px 0 56px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  footer .mono{text-transform:none;letter-spacing:.03em;}
+
+  /* responsive */
+  @media (max-width:860px){
+    .cards{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;gap:40px;}
+    .field-inner{grid-template-columns:repeat(2,1fr);}
+    .pub{grid-template-columns:1fr;gap:8px;}
+    .hero{padding-top:60px;}
+    section{padding:64px 0;}
+  }
+  @media (max-width:520px){
+    .field-inner{grid-template-columns:1fr 1fr;}
+    .nav ul{gap:18px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="name" href="#top">Miguel&nbsp;·&nbsp;Anthropologist</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#writing">Writing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <div class="wrap hero">
+    <p class="eyebrow mono">Futures anthropology · STS · AgeTech</p>
+    <h1>Investigating how <em>everyday people</em> and <em>experts</em> imagine people's lives with technologies.</h1>
+    <p class="lede">
+      I am a postdoctoral researcher at the Cluster of Excellence
+      <strong>Machine Learning for Science</strong>, University of Tübingen, working at the
+      intersection of anthropology and science &amp; technology studies.
+      My work follows technological futures from the boardrooms and labs where they are
+      promised to the households where they are — or are not — lived.
+    </p>
+  </div>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head"><h2>About</h2></div>
+      <div class="about-grid">
+        <div>
+          <p>
+            I am an anthropologist of emerging technologies. My doctoral research at
+            Monash University, with Prof. Sarah Pink as lead supervisor, examined how ageing
+            and technology futures are imagined across the AgeTech industry and how
+            older adults themselves anticipate, negotiate, and remake those futures in
+            everyday life. Three concepts anchor that work: <strong>trust</strong>,
+            <strong>repair</strong>, and <strong>risk</strong>.
+          </p>
+          <p>
+            At Tübingen I am opening a new line of research on how machine learning
+            engineers imagine the futures of their own
+            technologies — bringing ethnographic attention to the sites where
+            sociotechnical promises are made. I am affiliated with the Norms &amp;
+            Practices Lab and the Institute for Historical and Cultural Anthropology.
+          </p>
+          <p>
+            Methodologically, I develop visual and speculative approaches to futures
+            research, including generative-AI image elicitation and comic scenarios as
+            tools for engaging research participants with futures that do not yet exist.
+          </p>
+          <p>
+            I have lived and worked across Finland, Denmark, Australia, Germany, Spain,
+            and Russia — a trajectory that shapes how I approach technology, culture,
+            and everyday life comparatively.
+          </p>
+        </div>
+        <dl class="facts">
+          <dt class="mono">Current position</dt>
+          <dd>Postdoctoral Researcher, Cluster of Excellence "Machine Learning for Science," University of Tübingen</dd>
+          <dt class="mono">Affiliations</dt>
+          <dd>Norms &amp; Practices Lab · Institute for Historical and Cultural Anthropology</dd>
+          <dt class="mono">PhD</dt>
+          <dd>Monash University, Emerging Technologies Research Lab</dd>
+          <dt class="mono">Languages</dt>
+          <dd>Spanish · English · Russian</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESEARCH ================= -->
+  <section id="research">
+    <div class="wrap">
+      <div class="sec-head"><h2>Research areas</h2></div>
+      <div class="cards">
+        <article class="card">
+          <span class="tag mono">Area 01</span>
+          <h3>Ageing &amp; technology futures</h3>
+          <p>
+            How AgeTech industries frame later life through fall risks, unbroken
+            technology, and trust benchmarks — and how older adults contest those
+            metrified futures designed for them by framing their own understandings of
+            risk, practising their own repair strategies, and how they experientially
+            imagine trust beyond quantifiable metrics.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag mono">Area 02</span>
+          <h3>Visual &amp; speculative methods</h3>
+          <p>
+            Generative-AI image elicitation, comic scenarios, filming techniques, and
+            speculative research approaches that make possible futures tangible in
+            interviews, household visits, and workshops — with careful attention to visual ethics.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag mono">Area 03</span>
+          <h3>Imaginaries of machine learning</h3>
+          <p>
+            Ethnographic research with machine learning engineers on how the makers
+            of intelligent systems anticipate the futures of their own technologies,
+            in the field and in the lab.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WRITING ================= -->
+  <section id="writing">
+    <div class="wrap">
+      <div class="sec-head"><h2>Selected writing</h2></div>
+
+      <article class="pub">
+        <div class="venue mono"><b>Qualitative Inquiry</b></div>
+        <div>
+          <h3>Using generative artificial intelligence images as a qualitative method to research aging-technology futures</h3>
+          <p>Sole-authored methodological contribution on using GenAI imagery to elicit older adults' engagements with technological futures.</p>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div class="venue mono"><b>Journal of Aging Studies</b></div>
+        <div>
+          <h3>Industry visions of technology for older adults: A futures anthropology perspective</h3>
+          <p>How the AgeTech industry envisions technological futures for later life, examined through a futures anthropology lens.</p>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div class="venue mono"><b>JMIR mHealth &amp; uHealth</b></div>
+        <div>
+          <h3>Design Guidelines of Mobile Apps for Older Adults: Systematic Review and Thematic Analysis</h3>
+          <p>Widely cited systematic review anchoring my publication record in digital health and gerontechnology.</p>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div class="venue mono"><b>Various venues</b></div>
+        <div>
+          <h3>Further work in anthropology and design venues</h3>
+          <p>Including sole-authored articles, collaborative special issues, and work in design thinking and visual ethnography.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="contact" style="border-bottom:none;">
+    <div class="wrap">
+      <div class="sec-head"><h2>Contact</h2></div>
+      <p>
+        I welcome conversations about futures anthropology, visual and speculative
+        methods, AgeTech, and collaborations between social science and machine
+        learning research.
+      </p>
+      <div class="links">
+        <a class="btn solid" href="mailto:miguigomezhernandez@gmail.com">Email me</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=6sVzpY8AAAAJ&hl=en&oi=ao" target="_blank" rel="noopener" aria-label="Google Scholar profile">Google Scholar</a>
+        <a class="btn" href="https://orcid.org/0000-0002-4316-3550" target="_blank" rel="noopener" aria-label="ORCID profile">ORCID</a>
+        <a class="btn" href="https://docs.google.com/document/d/1S4SPvmNidKO4K9wHvvJYU7DQUAwV4yvH/edit" target="_blank" rel="noopener" aria-label="Curriculum vitae">CV</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <span class="mono">© 2026 Miguel · Tübingen, Germany</span>
+  </div>
+</footer>
+
+</body>
+</html>
